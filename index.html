@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday, Ngân</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep:#06323d;
+    --teal:#0e6b76;
+    --aqua:#2aa6a6;
+    --seafoam:#8fe3d6;
+    --sand:#f6e7c1;
+    --cream:#eefbf8;
+    --muted:#bfe4e0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Inter",-apple-system,sans-serif;
+    color:var(--cream);
+    background:#06323d;
+    min-height:100%;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:"Cormorant Garamond",serif}
+  .hidden{display:none !important}
+
+  /* water + bubbles layers */
+  #water{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+  #bubbles{position:fixed;inset:0;z-index:1;pointer-events:none}
+  /* soft sun rays + depth vignette */
+  #depth{position:fixed;inset:0;z-index:2;pointer-events:none;
+    background:
+      radial-gradient(120% 70% at 30% -10%, rgba(220,255,250,.22), transparent 55%),
+      radial-gradient(100% 60% at 80% 0%, rgba(255,240,200,.14), transparent 50%),
+      linear-gradient(180deg, transparent 40%, rgba(2,30,38,.55));
+  }
+
+  /* ---------- Intro ---------- */
+  #intro{
+    position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;
+    background:linear-gradient(180deg,rgba(6,50,61,.4),rgba(6,50,61,.65));
+    backdrop-filter:blur(2px);
+    transition:opacity 1s ease;
+  }
+  #intro .eyebrow{letter-spacing:.42em;font-size:12px;color:var(--seafoam);text-transform:uppercase}
+  #intro h1{font-size:clamp(40px,9vw,86px);font-weight:500;line-height:1.05;letter-spacing:.5px;
+    text-shadow:0 4px 30px rgba(0,0,0,.35)}
+  #intro h1 em{color:var(--seafoam);font-style:italic}
+  #intro p{color:var(--muted);max-width:440px;font-size:15px;line-height:1.7;font-weight:300}
+  .enter{
+    margin-top:10px;background:rgba(255,255,255,.06);border:1px solid rgba(143,227,214,.6);
+    color:var(--cream);padding:14px 34px;border-radius:40px;letter-spacing:.18em;
+    font-size:13px;text-transform:uppercase;cursor:pointer;transition:all .3s;backdrop-filter:blur(6px)}
+  .enter:hover{background:var(--seafoam);color:var(--deep);border-color:var(--seafoam)}
+
+  /* ---------- Main ---------- */
+  main{position:relative;z-index:10;max-width:920px;margin:0 auto;padding:70px 22px 90px}
+  section{margin:0 auto 76px}
+  .eyebrow{letter-spacing:.4em;font-size:11px;color:var(--seafoam);text-transform:uppercase;text-align:center;display:block;margin-bottom:14px}
+  .hero h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,7vw,66px);text-align:center;line-height:1.08;text-shadow:0 3px 24px rgba(0,0,0,.3)}
+  .hero h2 em{font-style:italic;color:var(--seafoam)}
+  .hero .sub{text-align:center;color:var(--muted);margin-top:14px;font-weight:300;font-size:16px}
+
+  /* cake / candle */
+  .stage{position:relative;margin:46px auto 8px;width:240px;height:230px}
+  .halo{position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle at 50% 60%, rgba(255,225,150,.32), transparent 62%);
+    filter:blur(6px);transition:opacity .6s}
+  .cake{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:170px}
+  .cake .body{height:96px;border-radius:18px 18px 14px 14px;
+    background:linear-gradient(180deg,#0e6b76,#06323d);position:relative;overflow:hidden;
+    box-shadow:0 18px 40px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.12)}
+  .cake .frost{position:absolute;top:0;left:0;right:0;height:34px;
+    background:linear-gradient(180deg,#eefbf8,#8fe3d6);
+    border-radius:18px 18px 40% 40%/18px 18px 22px 22px}
+  .cake .plate{position:absolute;bottom:-10px;left:-14px;right:-14px;height:16px;border-radius:50%;
+    background:linear-gradient(180deg,#2aa6a6,#06323d);box-shadow:0 14px 26px rgba(0,0,0,.45)}
+  .candle{position:absolute;left:50%;top:-30px;transform:translateX(-50%);width:8px;height:34px;
+    border-radius:3px;background:linear-gradient(180deg,#f6e7c1,#d8a86a)}
+  .flame{position:absolute;left:50%;top:-50px;transform:translateX(-50%);width:14px;height:22px;
+    border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    background:radial-gradient(circle at 50% 70%, #fff6c4, #ffd45a 55%, #ff9a3c 82%, transparent);
+    box-shadow:0 0 18px 6px rgba(255,190,90,.7);
+    animation:flicker .25s infinite alternate;transform-origin:50% 100%}
+  @keyframes flicker{from{transform:translateX(-50%) scale(1) rotate(-3deg)}to{transform:translateX(-50%) scale(1.12) rotate(3deg)}}
+  .flame.out{opacity:0;transform:translateX(-50%) scale(.2);transition:all .5s}
+  .smoke{position:absolute;left:50%;top:-52px;transform:translateX(-50%);opacity:0;font-size:20px;color:#cfeee9}
+  .smoke.show{animation:smoke 1.6s ease-out forwards}
+  @keyframes smoke{0%{opacity:.7;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-44px)}}
+
+  .hint{text-align:center;color:var(--muted);font-size:13px;font-weight:300;margin-top:6px;min-height:20px}
+
+  /* glass card */
+  .glass{background:rgba(10,60,68,.32);backdrop-filter:blur(10px);
+    border:1px solid rgba(143,227,214,.18);border-radius:20px}
+
+  /* message */
+  .message{max-width:620px;margin:0 auto;text-align:center;padding:34px 26px}
+  .message .body{font-family:"Cormorant Garamond",serif;font-size:clamp(19px,2.6vw,26px);
+    line-height:1.95;color:#f3fbf9;font-weight:400;white-space:pre-wrap}
+  .message .sign{margin-top:20px;color:var(--seafoam);font-style:italic;font-family:"Cormorant Garamond",serif;font-size:22px}
+
+  /* gallery */
+  .gallery-head{text-align:center}
+  .gallery-head h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:32px}
+  .frame{position:relative;max-width:620px;margin:26px auto 0;aspect-ratio:4/5;border-radius:14px;overflow:hidden;
+    box-shadow:0 30px 60px rgba(0,0,0,.5);border:1px solid rgba(143,227,214,.2)}
+  .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+    transform:scale(1.06);transition:opacity 1s ease, transform 6s ease}
+  .frame img.active{opacity:1;transform:scale(1)}
+  .frame .cap{position:absolute;left:0;right:0;bottom:0;padding:38px 18px 16px;
+    background:linear-gradient(0deg,rgba(4,30,38,.85),transparent);
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px}
+  .nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}
+  .nav button{background:rgba(255,255,255,.08);border:1px solid rgba(143,227,214,.3);color:var(--cream);
+    width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:18px;transition:.25s}
+  .nav button:hover{background:var(--seafoam);color:var(--deep)}
+  .dots{display:flex;gap:7px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:.3s}
+  .dots i.on{background:var(--seafoam);transform:scale(1.3)}
+
+  footer{text-align:center;color:#7fb8b4;font-size:12px;letter-spacing:.05em;padding-bottom:10px;position:relative;z-index:10}
+
+  #musicBtn{position:fixed;top:14px;right:14px;z-index:110;width:46px;height:46px;border-radius:50%;
+    border:1px solid rgba(143,227,214,.4);background:rgba(6,50,61,.6);color:var(--cream);font-size:18px;
+    cursor:pointer;backdrop-filter:blur(6px);transition:.25s}
+  #musicBtn:hover{background:var(--seafoam);color:var(--deep)}
+
+  /* ---------- AR Photobooth ---------- */
+  #ar{position:fixed;inset:0;z-index:100;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    background:
+      radial-gradient(55% 45% at 50% 0%, rgba(143,227,214,.20), transparent 60%),
+      radial-gradient(45% 40% at 88% 100%, rgba(255,154,139,.20), transparent 60%),
+      radial-gradient(45% 40% at 10% 90%, rgba(246,231,193,.16), transparent 60%),
+      linear-gradient(160deg,#0a3b46,#04222b 72%)}
+  /* string lights */
+  .ar-lights{position:absolute;top:0;left:-10px;right:-10px;height:46px;z-index:1;pointer-events:none;
+    background:
+      radial-gradient(circle at 12px 24px,#ffd45a 4px,transparent 5px),
+      radial-gradient(circle at 36px 30px,#8fe3d6 4px,transparent 5px),
+      radial-gradient(circle at 60px 24px,#ff9a8b 4px,transparent 5px);
+    background-repeat:repeat-x;background-size:72px 46px;
+    filter:drop-shadow(0 0 6px rgba(255,210,120,.5));animation:twinkle 1.6s infinite alternate}
+  @keyframes twinkle{from{opacity:.5}to{opacity:1}}
+  .ar-balloon{position:absolute;z-index:1;font-size:44px;pointer-events:none;
+    filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));animation:balloon 7s ease-in-out infinite}
+  @keyframes balloon{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(4deg)}}
+  .ar-balloon.b1{top:16%;left:5%}
+  .ar-balloon.b2{top:48%;left:10%;animation-delay:1.2s;font-size:38px}
+  .ar-balloon.b3{top:14%;right:6%;animation-delay:.6s}
+  .ar-balloon.b4{top:50%;right:9%;animation-delay:1.8s;font-size:36px}
+  .ar-title{position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:3;text-align:center;width:92%}
+  .ar-title h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(24px,4vw,40px);
+    color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.5);letter-spacing:.5px}
+  .ar-title p{color:var(--muted);font-size:14px;margin-top:6px}
+
+  /* polaroid-style print */
+  #arStage{position:relative;display:inline-block;z-index:2;max-width:92vw;
+    background:linear-gradient(180deg,#fffefb,#fff4e7);padding:14px 14px 0;border-radius:14px;
+    box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.4),0 0 40px rgba(143,227,214,.18);
+    transform:rotate(-1.2deg)}
+  #arView{position:relative;line-height:0;border-radius:8px;overflow:hidden;background:#04222b}
+  #arVideo{display:block;max-width:88vw;max-height:56vh;border-radius:8px;transform:scaleX(-1)}
+  #arCanvas{position:absolute;top:0;left:0;width:100%;height:100%}
+  .ar-caption{font-family:"Cormorant Garamond",serif;text-align:center;padding:14px 6px 16px;
+    color:#0e6b76;font-size:clamp(18px,2.4vw,24px);font-weight:600;letter-spacing:.5px}
+  .ar-caption b{color:#e07a8b}
+  #arHint{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:3;
+    color:var(--cream);font-size:13px;background:rgba(4,30,38,.6);padding:8px 16px;border-radius:30px;
+    backdrop-filter:blur(6px);max-width:80vw;text-align:center;transition:opacity .5s}
+  /* effect picker */
+  #arPicker{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);z-index:3;
+    display:flex;gap:10px;background:rgba(4,30,38,.55);backdrop-filter:blur(8px);
+    padding:8px;border-radius:40px;border:1px solid rgba(255,255,255,.14)}
+  #arPicker button{width:46px;height:46px;border-radius:50%;border:1px solid transparent;
+    background:rgba(255,255,255,.08);font-size:22px;cursor:pointer;transition:.2s;line-height:1}
+  #arPicker button:hover{transform:translateY(-2px)}
+  #arPicker button.on{background:var(--seafoam);border-color:#fff;box-shadow:0 0 16px rgba(143,227,214,.6)}
+  #arUI{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:14px}
+  #arUI button{border:none;border-radius:40px;padding:15px 28px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+  #arUI button:hover{transform:translateY(-2px)}
+  #arSnap{background:linear-gradient(135deg,#8fe3d6,#2aa6a6);color:#04222b;box-shadow:0 12px 26px rgba(42,166,166,.45)}
+  #arClose{background:rgba(255,255,255,.12);color:var(--cream);border:1px solid rgba(255,255,255,.28)}
+</style>
+</head>
+<body>
+<canvas id="water"></canvas>
+<canvas id="bubbles"></canvas>
+<div id="depth"></div>
+<button id="musicBtn" title="Bật/tắt nhạc">🔈</button>
+
+<!-- ===== Intro ===== -->
+<div id="intro">
+  <span class="eyebrow">20 · 06 · 2026</span>
+  <h1 class="serif">Happy Birthday,<br><em>Ngân</em></h1>
+  <p>Chạm hoặc rê tay trên màn hình — mặt biển sẽ gợn sóng theo cậu 🌊</p>
+  <button class="enter" id="enterBtn">Lặn vào</button>
+</div>
+
+<!-- ===== Main ===== -->
+<main id="main" class="hidden">
+
+  <section class="hero">
+    <span class="eyebrow">Gửi cậu</span>
+    <h2 class="serif">Chúc mừng <em>sinh nhật</em>, Ngân</h2>
+    <p class="sub">Chạm vào bánh để thổi nến và ước một điều ✦</p>
+
+    <div class="stage" id="cakeStage">
+      <div class="halo" id="halo"></div>
+      <div class="cake">
+        <div class="candle"></div>
+        <div class="flame" id="flame"></div>
+        <div class="smoke" id="smoke">˜</div>
+        <div class="body"><div class="frost"></div></div>
+        <div class="plate"></div>
+      </div>
+    </div>
+    <div class="hint" id="cakeHint">Thổi nến và ước một điều nhé ✦</div>
+  </section>
+
+  <section class="message glass" id="msgSection">
+    <span class="eyebrow">Lời chúc</span>
+    <div class="body" id="msgBody"></div>
+    <div class="sign">— Thân gửi cậu 🤍</div>
+  </section>
+
+  <section class="gallery-head">
+    <span class="eyebrow">Album</span>
+    <h3 class="serif">Những khoảnh khắc của Ngân</h3>
+    <div class="frame" id="frame"></div>
+    <div class="nav">
+      <button id="prev">‹</button>
+      <div class="dots" id="dots"></div>
+      <button id="next">›</button>
+    </div>
+    <p class="hint">Dùng nút hai bên để xem thêm ảnh</p>
+  </section>
+
+  <section class="ar-cta glass" style="text-align:center;padding:34px 26px;max-width:620px">
+    <span class="eyebrow">Bất ngờ ✦</span>
+    <h3 class="serif" style="font-size:clamp(26px,5vw,34px)">AR Camera sinh nhật 👑</h3>
+    <p class="hint" style="margin:8px auto 0;max-width:420px">Bật camera để đội vương miện sinh nhật ảo lên đầu, có confetti bay & chụp ảnh kỷ niệm tặng Ngân.</p>
+    <button class="enter" id="openAR" style="margin-top:18px">Mở AR Camera</button>
+  </section>
+
+  <footer>made with care · giữa lòng đại dương · 2026</footer>
+</main>
+
+<!-- ===== AR Photobooth overlay ===== -->
+<div id="ar" class="hidden">
+  <div class="ar-lights"></div>
+  <span class="ar-balloon b1">🎈</span>
+  <span class="ar-balloon b2">🎉</span>
+  <span class="ar-balloon b3">🎈</span>
+  <span class="ar-balloon b4">🎀</span>
+  <div class="ar-title">
+    <h2>📸 Photobooth của Ngân</h2>
+    <p>Chọn hiệu ứng bên dưới rồi chụp một tấm thật xinh nhé ✨</p>
+  </div>
+  <div id="arStage">
+    <div id="arView">
+      <video id="arVideo" autoplay playsinline muted></video>
+      <canvas id="arCanvas"></canvas>
+    </div>
+    <div class="ar-caption">Happy Birthday, <b>Ngân</b> &nbsp;🎂&nbsp; 20 · 06 · 2026</div>
+  </div>
+  <div id="arHint">Đang khởi động camera… giơ khuôn mặt vào khung nhé 👑</div>
+  <div id="arPicker">
+    <button data-fx="crown" class="on" title="Vương miện">👑</button>
+    <button data-fx="party" title="Nón tiệc">🥳</button>
+    <button data-fx="glasses" title="Kính râm">🕶️</button>
+  </div>
+  <div id="arUI">
+    <button id="arSnap">📸 Chụp ảnh</button>
+    <button id="arClose">✕ Đóng</button>
+  </div>
+</div>
+
+<script>
+/* ================= CONFIG ================= */
+const message =
+`Chúc Ngân tuổi mới vui vẻ, hạnh phúc và thật nhiều niềm vui.
+Luôn cố gắng, nỗ lực hết mình trong mọi việc cậu làm và yêu thích,
+sống trọn vẹn từng khoảnh khắc.
+Mong cuộc đời dịu dàng với cậu hơn,
+làm gì cũng thuận lợi, tấn tới,
+luôn mạnh khoẻ và gặt hái thật nhiều thành công.`;
+
+const photos = [
+  {src:"images/photo1.jpeg", cap:"Nắng trong veo"},
+  {src:"images/photo7.jpeg", cap:"Cổng hoa giấy"},
+  {src:"images/photo2.jpeg", cap:"Hoàng hôn bến thuyền"},
+  {src:"images/photo3.jpeg", cap:"Lặng nghe biển chiều"},
+  {src:"images/photo4.jpeg", cap:"Cô gái & vỏ sò"},
+  {src:"images/photo5.jpeg", cap:"Khung gương biển"},
+  {src:"images/photo6.jpeg", cap:"Con đường nhỏ"},
+  {src:"images/photo8.jpeg", cap:"Nàng thơ mùa hè"},
+];
+
+/* ================= WATER RIPPLE ================= */
+const water=document.getElementById('water'), wctx=water.getContext('2d',{willReadFrequently:true});
+let GW=190, GH=320, base, out, buf1, buf2, t=0;
+
+function setupWater(){
+  GH=Math.max(120,Math.round(GW*innerHeight/innerWidth));
+  water.width=GW; water.height=GH;            // small internal res, CSS stretches it
+  buf1=new Float32Array(GW*GH);
+  buf2=new Float32Array(GW*GH);
+  out=wctx.createImageData(GW,GH);
+  base=new Uint8ClampedArray(GW*GH*4);
+}
+function paintBase(){
+  // ocean gradient + slow caustic shimmer
+  for(let y=0;y<GH;y++){
+    const d=y/GH;                              // 0 top .. 1 bottom
+    // top: seafoam, bottom: deep teal
+    const r=Math.round(40*(1-d)+6*d);
+    const g=Math.round(170*(1-d)+60*d);
+    const b=Math.round(165*(1-d)+72*d);
+    for(let x=0;x<GW;x++){
+      const caustic=Math.sin(x*0.10+t*0.9)*Math.sin(y*0.13-t*0.6)
+                  + Math.sin(x*0.04-t*0.5)*0.6;
+      const sh=caustic*14;
+      const i=(x+y*GW)*4;
+      base[i]  =r+sh;
+      base[i+1]=g+sh;
+      base[i+2]=b+sh;
+      base[i+3]=255;
+    }
+  }
+}
+function drop(gx,gy,power){
+  gx=gx|0; gy=gy|0;
+  if(gx<2||gy<2||gx>=GW-2||gy>=GH-2)return;
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+    buf1[(gx+dx)+(gy+dy)*GW]+=power;
+  }
+}
+function step(){
+  for(let y=1;y<GH-1;y++){
+    let i=y*GW+1;
+    for(let x=1;x<GW-1;x++,i++){
+      let v=(buf1[i-1]+buf1[i+1]+buf1[i-GW]+buf1[i+GW])*0.5 - buf2[i];
+      buf2[i]=v*0.965;                          // damping
+    }
+  }
+  const tmp=buf1;buf1=buf2;buf2=tmp;
+}
+function render(){
+  const d=out.data;
+  for(let y=1;y<GH-1;y++){
+    let i=y*GW+1;
+    for(let x=1;x<GW-1;x++,i++){
+      const xo=buf1[i-1]-buf1[i+1];
+      const yo=buf1[i-GW]-buf1[i+GW];
+      let sx=x+xo, sy=y+yo;
+      if(sx<0)sx=0; else if(sx>GW-1)sx=GW-1;
+      if(sy<0)sy=0; else if(sy>GH-1)sy=GH-1;
+      const si=((sx|0)+(sy|0)*GW)*4;
+      const sh=xo*9;
+      const di=i*4;
+      d[di]  =base[si]  +sh;
+      d[di+1]=base[si+1]+sh;
+      d[di+2]=base[si+2]+sh;
+      d[di+3]=255;
+    }
+  }
+  wctx.putImageData(out,0,0);
+}
+function waterLoop(){
+  t+=0.02;
+  paintBase();
+  step();
+  render();
+  requestAnimationFrame(waterLoop);
+}
+
+/* map a screen point to the water grid, with a ripple */
+function rippleAt(clientX,clientY,power){
+  drop(clientX/innerWidth*GW, clientY/innerHeight*GH, power);
+}
+addEventListener('pointermove',e=>rippleAt(e.clientX,e.clientY,-1.4));
+addEventListener('pointerdown',e=>rippleAt(e.clientX,e.clientY,-6));
+// gentle ambient drops
+setInterval(()=>rippleAt(Math.random()*innerWidth,Math.random()*innerHeight,-1.6),900);
+
+/* ================= BUBBLES ================= */
+const bc=document.getElementById('bubbles'),bx=bc.getContext('2d');
+let BW,BH,bubbles=[];
+function bsize(){BW=bc.width=innerWidth;BH=bc.height=innerHeight}
+function seedBubbles(){
+  bubbles=[];
+  for(let i=0;i<48;i++)bubbles.push(newBubble(Math.random()*BH));
+}
+function newBubble(y){
+  return{x:Math.random()*BW,y:y??BH+10,r:Math.random()*5+1.5,
+    s:Math.random()*0.7+0.25,drift:Math.random()*0.6-0.3,a:Math.random()*0.4+0.15};
+}
+function bubbleLoop(){
+  bx.clearRect(0,0,BW,BH);
+  bubbles.forEach((b,idx)=>{
+    b.y-=b.s; b.x+=Math.sin(b.y*0.02)*b.drift;
+    if(b.y<-10)bubbles[idx]=newBubble();
+    bx.beginPath();bx.arc(b.x,b.y,b.r,0,7);
+    bx.fillStyle=`rgba(220,255,250,${b.a})`;bx.fill();
+    bx.beginPath();bx.arc(b.x-b.r*0.3,b.y-b.r*0.3,b.r*0.3,0,7);
+    bx.fillStyle=`rgba(255,255,255,${b.a*0.9})`;bx.fill();
+  });
+  requestAnimationFrame(bubbleLoop);
+}
+
+/* festive splash for the cake */
+function splash(cx,cy){
+  for(let i=0;i<26;i++){
+    bubbles.push({x:cx,y:cy,r:Math.random()*4+2,s:-(Math.random()*2+1),
+      drift:Math.random()*2-1,a:Math.random()*0.5+0.4});
+  }
+}
+
+/* ================= INIT canvases ================= */
+function resizeAll(){setupWater();bsize();seedBubbles()}
+resizeAll();addEventListener('resize',resizeAll);
+waterLoop();bubbleLoop();
+
+/* ================= MESSAGE typing ================= */
+let typed=false;
+function typeMsg(){
+  if(typed)return;typed=true;
+  const el=document.getElementById('msgBody');let i=0;
+  (function tick(){
+    if(i<=message.length){el.textContent=message.slice(0,i);i++;
+      setTimeout(tick,message[i-1]==='\n'?90:26);}
+  })();
+}
+
+/* ================= GALLERY ================= */
+const frame=document.getElementById('frame'),dots=document.getElementById('dots');
+let cur=0;
+photos.forEach(()=>{dots.appendChild(document.createElement('i'))});
+photos.forEach(p=>{const im=document.createElement('img');im.src=p.src;frame.appendChild(im)});
+const cap=document.createElement('div');cap.className='cap';frame.appendChild(cap);
+function show(n){
+  cur=(n+photos.length)%photos.length;
+  [...frame.querySelectorAll('img')].forEach((im,i)=>im.classList.toggle('active',i===cur));
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+  cap.textContent=photos[cur].cap;
+}
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+show(0);
+
+/* ================= CANDLE ================= */
+let blown=false;
+document.getElementById('cakeStage').onclick=()=>{
+  if(blown)return;blown=true;
+  document.getElementById('flame').classList.add('out');
+  document.getElementById('smoke').classList.add('show');
+  document.getElementById('halo').style.opacity='0';
+  document.getElementById('cakeHint').textContent='Điều ước đã được gửi đi ✦';
+  const r=document.getElementById('cakeStage').getBoundingClientRect();
+  splash(r.left+r.width/2,r.top+r.height/2);
+  rippleAt(r.left+r.width/2,r.top+r.height/2,-14);
+};
+
+/* ================= MUSIC (Web Audio, offline) ================= */
+let actxAudio=null, musicGain=null, musicOn=false, melodyTimer=null;
+const musicBtn=document.getElementById('musicBtn');
+// Happy Birthday melody (freq, beats)
+const HB=[[392,.5],[392,.5],[440,1],[392,1],[523,1],[494,2],
+          [392,.5],[392,.5],[440,1],[392,1],[587,1],[523,2],
+          [392,.5],[392,.5],[784,1],[659,1],[523,1],[494,1],[440,2],
+          [698,.5],[698,.5],[659,1],[523,1],[587,1],[523,2]];
+const BEAT=0.46;
+// one piano-like note = a few harmonics with a quick attack + natural decay
+function pianoNote(t,freq,dur){
+  const harm=[1,2,3,4,5], amp=[1,0.45,0.22,0.11,0.05];
+  harm.forEach((h,i)=>{
+    const o=actxAudio.createOscillator();o.type='sine';o.frequency.value=freq*h;
+    const g=actxAudio.createGain();const peak=0.5*amp[i];
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(peak,t+0.006);          // sharp attack
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);     // decay (piano-like)
+    o.connect(g).connect(musicGain);
+    o.start(t);o.stop(t+dur+0.05);
+  });
+}
+function playMelody(start){
+  let t=start;
+  HB.forEach(([f,b])=>{ pianoNote(t,f,b*BEAT*1.6); t+=b*BEAT; });
+  return t;
+}
+let melodyStarted=false;
+function scheduleMelody(){
+  const end=playMelody(actxAudio.currentTime+0.6);
+  melodyTimer=setTimeout(scheduleMelody,(end-actxAudio.currentTime+4)*1000); // lặp lại sau khoảng nghỉ
+}
+function startMusic(){
+  if(!actxAudio){
+    actxAudio=new (window.AudioContext||window.webkitAudioContext)();
+    musicGain=actxAudio.createGain();musicGain.gain.value=0;musicGain.connect(actxAudio.destination);
+  }
+  // chỉ lên lịch giai điệu khi audio đã thực sự chạy (tránh dồn nốt khi bị chặn autoplay)
+  actxAudio.resume().then(()=>{
+    if(!melodyStarted){melodyStarted=true;scheduleMelody();}
+    musicGain.gain.cancelScheduledValues(actxAudio.currentTime);
+    musicGain.gain.linearRampToValueAtTime(0.85,actxAudio.currentTime+0.8);
+    musicOn=true;musicBtn.textContent='🔊';
+  }).catch(()=>{});
+}
+function toggleMusic(){
+  if(musicOn && actxAudio){
+    musicGain.gain.linearRampToValueAtTime(0,actxAudio.currentTime+0.4);
+    musicOn=false;musicBtn.textContent='🔇';
+  }else startMusic();
+}
+musicBtn.onclick=toggleMusic;
+
+/* tự mở nhạc: thử ngay, và bật ở tương tác đầu tiên nếu trình duyệt chặn autoplay */
+window.addEventListener('load',()=>startMusic());
+['pointerdown','keydown','touchstart','click'].forEach(ev=>
+  window.addEventListener(ev,()=>{ if(!musicOn) startMusic(); }, {once:true,capture:true}));
+
+/* ================= INTRO ================= */
+document.getElementById('enterBtn').onclick=()=>{
+  const intro=document.getElementById('intro');intro.style.opacity='0';
+  rippleAt(innerWidth/2,innerHeight/2,-16);
+  startMusic();                              // nhạc tự bật (sau cú click này)
+  setTimeout(()=>{intro.classList.add('hidden');
+    document.getElementById('main').classList.remove('hidden');typeMsg();
+    setTimeout(()=>startAR(),1000);          // tự mở AR Camera luôn, khỏi cần scroll
+  },950);
+};
+
+/* ================= AR CAMERA (FaceMesh) ================= */
+const arOverlay=document.getElementById('ar');
+const arVideo=document.getElementById('arVideo');
+const arCanvas=document.getElementById('arCanvas');
+const actx=arCanvas.getContext('2d');
+const arHint=document.getElementById('arHint');
+let arStarted=false, arConfetti=[], arBannerT=0;
+
+function loadScript(src){
+  return new Promise((res,rej)=>{
+    if([...document.scripts].some(s=>s.src===src))return res();
+    const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;
+    document.head.appendChild(s);
+  });
+}
+
+function arSeedConfetti(){
+  arConfetti=[];
+  const cols=['#8fe3d6','#f6e7c1','#ffd45a','#ff9a8b','#bfe4e0','#ffffff'];
+  for(let i=0;i<70;i++)arConfetti.push({
+    x:Math.random(),y:Math.random(),
+    s:Math.random()*0.004+0.002, sway:Math.random()*0.01+0.004,
+    r:Math.random()*7+4, rot:Math.random()*6, vr:Math.random()*0.2-0.1,
+    c:cols[i%cols.length], ph:Math.random()*6
+  });
+}
+
+/* ----- effect filters & helpers ----- */
+const FILTERS={
+  crown:  {hat:'👑', up:0.5,  size:1.4},
+  party:  {hat:'🎉', up:0.42, size:1.3},
+  glasses:{hat:null, glasses:true}
+};
+let curFx='crown';
+document.querySelectorAll('#arPicker button').forEach(b=>{
+  b.onclick=()=>{ curFx=b.dataset.fx;
+    document.querySelectorAll('#arPicker button').forEach(x=>x.classList.toggle('on',x===b)); };
+});
+
+function emojiAt(emoji,x,y,size,rot){
+  actx.save();actx.translate(x,y);if(rot)actx.rotate(rot);
+  actx.font=`${size}px serif`;actx.textAlign='center';actx.textBaseline='middle';
+  actx.fillText(emoji,0,0);actx.restore();
+}
+function drawGlasses(e1,e2){
+  const mid={x:(e1.x+e2.x)/2,y:(e1.y+e2.y)/2};
+  const ang=Math.atan2(e2.y-e1.y,e2.x-e1.x);
+  const dist=Math.hypot(e2.x-e1.x,e2.y-e1.y);
+  const lensR=dist*0.5;
+  actx.save();actx.translate(mid.x,mid.y);actx.rotate(ang);
+  actx.shadowColor='rgba(0,0,0,.4)';actx.shadowBlur=8;
+  actx.strokeStyle='#15171a';actx.lineWidth=lensR*0.28;actx.lineCap='round';
+  actx.beginPath();actx.moveTo(-dist*0.5,0);actx.lineTo(dist*0.5,0);actx.stroke();
+  [-1,1].forEach(s=>{
+    const cx=s*dist*0.5;
+    const g=actx.createLinearGradient(cx-lensR,-lensR,cx+lensR,lensR);
+    g.addColorStop(0,'#33454f');g.addColorStop(.5,'#0a0f12');g.addColorStop(1,'#1d2730');
+    actx.fillStyle=g;
+    actx.beginPath();actx.ellipse(cx,0,lensR,lensR*0.82,0,0,7);actx.fill();
+    actx.fillStyle='rgba(255,255,255,.28)';
+    actx.beginPath();actx.ellipse(cx-lensR*0.34,-lensR*0.32,lensR*0.3,lensR*0.16,-0.5,0,7);actx.fill();
+  });
+  actx.restore();actx.shadowBlur=0;
+}
+
+function arDraw(landmarks){
+  const cw=arCanvas.width, ch=arCanvas.height;
+  actx.clearRect(0,0,cw,ch);
+
+  // confetti
+  arBannerT+=0.016;
+  arConfetti.forEach(p=>{
+    p.y+=p.s; p.rot+=p.vr;
+    if(p.y>1.05){p.y=-0.05;p.x=Math.random();}
+    const x=(p.x + Math.sin(arBannerT*2+p.ph)*p.sway)*cw, y=p.y*ch;
+    actx.save();actx.translate(x,y);actx.rotate(p.rot);
+    actx.fillStyle=p.c;actx.globalAlpha=.9;actx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);actx.restore();
+  });
+  actx.globalAlpha=1;
+
+  if(landmarks){
+    const P=i=>({x:(1-landmarks[i].x)*cw, y:landmarks[i].y*ch});
+    const f=FILTERS[curFx];
+    const fl=P(127), fr=P(356), top=P(10), le=P(33), re=P(263);
+    const faceW=Math.hypot(fr.x-fl.x, fr.y-fl.y);
+    let roll=Math.atan2(re.y-le.y,re.x-le.x);
+    if(roll>Math.PI/2)roll-=Math.PI; else if(roll<-Math.PI/2)roll+=Math.PI;
+
+    // hat / crown
+    if(f.hat){
+      actx.save();actx.translate(top.x,top.y-faceW*f.up);actx.rotate(roll);
+      actx.shadowColor='rgba(0,0,0,.35)';actx.shadowBlur=10;
+      emojiAt(f.hat,0,0,faceW*f.size,0);
+      actx.restore();actx.shadowBlur=0;
+    }
+    // sunglasses (accessory)
+    if(f.glasses){
+      const hasIris=landmarks.length>=478;
+      const eyeR=hasIris?P(468):{x:(P(33).x+P(133).x)/2,y:(P(33).y+P(133).y)/2};
+      const eyeL=hasIris?P(473):{x:(P(362).x+P(263).x)/2,y:(P(362).y+P(263).y)/2};
+      drawGlasses(eyeR,eyeL);
+    }
+    arHint.style.opacity='0';
+  }
+}
+
+function arFit(){
+  // match canvas pixel size to displayed video
+  arCanvas.width = arVideo.clientWidth || arVideo.videoWidth || 640;
+  arCanvas.height = arVideo.clientHeight || arVideo.videoHeight || 480;
+}
+
+async function startAR(){
+  arOverlay.classList.remove('hidden');
+  if(arStarted)return;
+  try{
+    arHint.textContent='Đang tải mô hình khuôn mặt…';
+    await loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js');
+    await loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js');
+    const faceMesh=new FaceMesh({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${f}`});
+    faceMesh.setOptions({maxNumFaces:1, refineLandmarks:true,
+      minDetectionConfidence:.6, minTrackingConfidence:.6});
+    faceMesh.onResults(r=>{
+      arFit();
+      const lm=(r.multiFaceLandmarks && r.multiFaceLandmarks[0])||null;
+      arDraw(lm);
+    });
+    const cam=new Camera(arVideo,{onFrame:async()=>{await faceMesh.send({image:arVideo})},width:640,height:480});
+    await cam.start();
+    arSeedConfetti();
+    arStarted=true;
+    arHint.textContent='Đưa mặt vào khung để đội vương miện 👑';
+    setTimeout(()=>{if(arHint)arHint.style.opacity='0'},4000);
+  }catch(e){
+    console.error(e);
+    arHint.textContent='Không truy cập được camera 😅 — kiểm tra quyền webcam nhé.';
+  }
+}
+
+document.getElementById('openAR').onclick=startAR;
+document.getElementById('arClose').onclick=()=>{arOverlay.classList.add('hidden')};
+
+document.getElementById('arSnap').onclick=()=>{
+  if(!arVideo.videoWidth)return;
+  const c=document.createElement('canvas');
+  c.width=arVideo.videoWidth; c.height=arVideo.videoHeight;
+  const cx=c.getContext('2d');
+  cx.translate(c.width,0);cx.scale(-1,1);        // mirror to match the flipped display
+  cx.drawImage(arVideo,0,0,c.width,c.height);
+  cx.setTransform(1,0,0,1,0,0);
+  cx.drawImage(arCanvas,0,0,c.width,c.height);   // overlay (mirrored coords) on top
+  const a=document.createElement('a');
+  a.download='sinh-nhat-ngan.png';
+  a.href=c.toDataURL('image/png');
+  a.click();
+};
+</script>
+</body>
+</html>
